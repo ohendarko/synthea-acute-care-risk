@@ -48,6 +48,26 @@ flowchart LR
 | `tests/` | Unit tests and opt-in integration tests |
 | `docs/` | Decision records and data dictionary |
 
+## Data
+
+Generated with [Synthea](https://github.com/synthetichealth/synthea) by `scripts/generate_data.sh`:
+50,000 living patients, seed 42, clinician seed 42, reference date 2026-12-01, Massachusetts.
+Raw data is not committed; rerun the script to reproduce it.
+
+- Synthea jar SHA-256: `<hash from 2.10>`
+- Reproducibility check: two runs with identical inputs give identical patients, conditions and encounters.
+
+| Table | Rows |
+| --- | --- |
+| patients | 57,482 |
+| encounters | 3371703 |
+| conditions | 2078695 |
+| medications | 2841405 |
+| observations | 43424382 |
+
+Preview cohort (`scripts/profile_data.py`): 4,047 adults with new type 2 diabetes and 365 days of
+follow-up; 302 (7.5%) had an emergency or inpatient visit within 365 days. Final definitions live in `sql/`.
+
 ## Development
 
 ```bash

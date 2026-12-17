@@ -4,7 +4,7 @@
 set -euo pipefail
 
 JAR="${JAR:-tools/synthea-with-dependencies.jar}"
-POPULATION="${POPULATION:-10000}"
+POPULATION="${POPULATION:-50000}"
 SEED="${SEED:-42}"
 CLINICIAN_SEED="${CLINICIAN_SEED:-42}"
 REFERENCE_DATE="${REFERENCE_DATE:-20261201}"
