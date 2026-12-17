@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["ruff", "pytest", "pre-commit"]
+infra = ["aws-cdk-lib>=2", "constructs>=10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
