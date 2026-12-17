@@ -1,0 +1,34 @@
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets and local config
+.env
+.env.*
+.aws/
+
+# Data and model artifacts: never committed
+data/
+artifacts/
+*.joblib
+*.parquet
+*.csv
+!tests/fixtures/**/*.csv
+
+# CDK and Node
+cdk.out/
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+EOF
