@@ -67,6 +67,7 @@ Raw data is not committed; rerun the script to reproduce it.
 
 Preview cohort (`scripts/profile_data.py`): 4,047 adults with new type 2 diabetes and 365 days of
 follow-up; 302 (7.5%) had an emergency or inpatient visit within 365 days. Final definitions live in `sql/`.
+Parquet conversion: counting HbA1c results scans 473.0 MB on raw gzipped CSV vs 29.3 MB on curated Parquet (~16x less).
 
 ## Development
 
