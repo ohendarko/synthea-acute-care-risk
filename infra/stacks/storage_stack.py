@@ -58,7 +58,7 @@ class StorageStack(Stack):
             state="ENABLED",
             recursive_delete_option=True,
             work_group_configuration=athena.CfnWorkGroup.WorkGroupConfigurationProperty(
-                enforce_work_group_configuration=True,
+                enforce_work_group_configuration=False,
                 publish_cloud_watch_metrics_enabled=True,
                 bytes_scanned_cutoff_per_query=BYTES_SCANNED_CUTOFF,
                 engine_version=athena.CfnWorkGroup.EngineVersionProperty(
