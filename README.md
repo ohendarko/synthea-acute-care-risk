@@ -12,8 +12,8 @@ AWS CDK through GitHub Actions (OIDC, no stored keys).
 > Built entirely on synthetic [Synthea](https://github.com/synthetichealth/synthea) data.
 > Metrics show the pipeline works, not clinical performance. **Not for clinical use.**
 
-**Try it:** https://xeokunvhyf.execute-api.us-east-2.amazonaws.com opens the interactive API
-docs. The first request after a quiet period takes about 13 seconds (cold start).
+**Try it:** https://xeokunvhyf.execute-api.us-east-2.amazonaws.com opens a risk calculator
+(API reference at `/docs`). The first request after a quiet period takes about 13 seconds.
 
 ## At a glance
 
