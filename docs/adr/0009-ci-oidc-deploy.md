@@ -21,3 +21,6 @@ CI secrets are a common cause of account compromise. The model artifact is gitig
 - No AWS keys exist anywhere in GitHub.
 - The deployed model always matches the metrics in the repository at that commit.
 - After retraining, run scripts/publish_model.py and commit reports/ before deploying.
+- GitHub's OIDC subject carries immutable IDs (repo:owner@id/repo@id:ref:...). The role
+  trusts that exact subject, so a recreated repository with the same name is not trusted.
+  Found from CloudTrail AssumeRoleWithWebIdentity AccessDenied events.

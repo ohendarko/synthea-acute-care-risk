@@ -4,7 +4,9 @@ from aws_cdk import CfnOutput, Duration, Stack
 from aws_cdk import aws_iam as iam
 from constructs import Construct
 
-GITHUB_REPO = "ohendarko/synthea-acute-care-risk"
+# GitHub puts immutable numeric IDs in the OIDC subject (owner@id/repo@id). Pinning them
+# also means a deleted-and-recreated repo with the same name cannot assume this role.
+GITHUB_REPO = "ohendarko@136020954/synthea-acute-care-risk@1500020059"
 GITHUB_BRANCH = "main"
 OIDC_HOST = "token.actions.githubusercontent.com"
 
