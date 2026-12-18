@@ -1,0 +1,13 @@
+.git
+.venv
+data
+tools
+infra
+tests
+scripts
+sql
+docs
+node_modules
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache

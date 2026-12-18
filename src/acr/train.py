@@ -158,7 +158,7 @@ def write_model_card(m: dict) -> None:
         "- Synthetic, single simulated state (Massachusetts); no external validation.",
         "- Performance reflects how Synthea generates outcomes, not real clinical risk.",
     ]
-    (REPORTS / "model_card.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (REPORTS / "model_card.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -200,7 +200,9 @@ def main() -> None:
     REPORTS.mkdir(exist_ok=True)
     bundle = {"pipeline": model, "features": FEATURES, "model_version": __version__}
     joblib.dump(bundle, ARTIFACTS / "model.joblib")
-    (REPORTS / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    (REPORTS / "metrics.json").write_text(
+        json.dumps(metrics, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     save_calibration_plot(y_true, p, chosen)
     write_model_card(metrics)
     print(

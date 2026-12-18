@@ -1,0 +1,13 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /predict",
+  "rawPath": "/predict",
+  "rawQueryString": "",
+  "headers": {"content-type": "application/json"},
+  "requestContext": {
+    "http": {"method": "POST", "path": "/predict", "sourceIp": "127.0.0.1"},
+    "stage": "$default"
+  },
+  "body": "{\"age_at_index\":17,\"gender\":\"F\"}",
+  "isBase64Encoded": false
+}

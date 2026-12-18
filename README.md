@@ -92,3 +92,14 @@ Added as stages complete.
 pytest                      # unit tests, no AWS (about 17 tests)
 pytest -m integration       # real Athena: warehouse checks + cohort SQL on hand-built patients
 ```
+
+## API
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| GET | `/health` | `{"status": "ok"}` |
+| GET | `/model-info` | Model version, data hash, holdout metrics |
+| POST | `/predict` | Risk (0–1) for one patient's features at diagnosis; labs may be null |
+
+Run locally: `uvicorn acr.api.app:app --port 8000`, then open http://localhost:8000/docs.
+Container: `docker build --platform linux/amd64 -t acr-api:local .` (see `tests/events/` for Lambda test events).
