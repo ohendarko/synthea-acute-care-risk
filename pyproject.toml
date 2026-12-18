@@ -13,6 +13,7 @@ dependencies = ["boto3"]
 [project.optional-dependencies]
 dev = ["ruff", "pytest", "pre-commit", "botocore[crt]"]
 infra = ["aws-cdk-lib>=2", "constructs>=10"]
+train = ["pandas>=2", "scikit-learn>=1.5", "pandera>=0.24", "awswrangler>=3", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,52 @@
+{
+  "model_version": "0.1.0",
+  "data": {
+    "rows": 4055,
+    "outcomes": 655,
+    "prevalence": 0.1615,
+    "data_hash": "e1d79e799d86bdeb"
+  },
+  "cv_train": {
+    "logistic_regression": {
+      "auroc": {
+        "mean": 0.6407,
+        "sd": 0.0236
+      },
+      "auprc": {
+        "mean": 0.317,
+        "sd": 0.0386
+      },
+      "brier": {
+        "mean": 0.1274,
+        "sd": 0.0042
+      }
+    },
+    "gradient_boosting": {
+      "auroc": {
+        "mean": 0.6109,
+        "sd": 0.0251
+      },
+      "auprc": {
+        "mean": 0.2728,
+        "sd": 0.0367
+      },
+      "brier": {
+        "mean": 0.1381,
+        "sd": 0.0057
+      }
+    }
+  },
+  "chosen_model": "logistic_regression",
+  "holdout": {
+    "rows": 811,
+    "outcomes": 131,
+    "auroc": 0.6797,
+    "auroc_ci95": [
+      0.6293,
+      0.73
+    ],
+    "auprc": 0.3385,
+    "auprc_baseline": 0.1615,
+    "brier": 0.1255
+  }
+}
