@@ -33,7 +33,7 @@ flowchart LR
 - [x] Stage 4: SQL layer
 - [x] Stage 5: Validation and training
 - [x] Stage 6: Tests
-- [ ] Stage 7: API and container
+- [x] Stage 7: API and container
 - [ ] Stage 8: Deployment
 - [ ] Stage 9: CI/CD
 - [ ] Stage 10: Documentation
@@ -103,3 +103,5 @@ pytest -m integration       # real Athena: warehouse checks + cohort SQL on hand
 
 Run locally: `uvicorn acr.api.app:app --port 8000`, then open http://localhost:8000/docs.
 Container: `docker build --platform linux/amd64 -t acr-api:local .` (see `tests/events/` for Lambda test events).
+Live (throttled to 2 req/s, synthetic data only): <your ApiUrl>, opens the interactive docs.
+Cold start: <Init Duration> ms; warm predictions: <Duration> ms; memory used: <Max Memory Used> of 1024 MB.

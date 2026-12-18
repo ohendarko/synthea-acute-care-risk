@@ -4,6 +4,7 @@
 import os
 
 import aws_cdk as cdk
+from stacks.api_stack import ApiStack
 from stacks.storage_stack import StorageStack
 
 app = cdk.App()
@@ -13,6 +14,7 @@ env = cdk.Environment(
 )
 
 StorageStack(app, "AcrStorage", env=env)
+ApiStack(app, "AcrApi", env=env)
 cdk.Tags.of(app).add("project", "synthea-acute-care-risk")
 
 app.synth()
