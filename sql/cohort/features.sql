@@ -58,8 +58,8 @@ labs AS (
       ON o.patient_id = c.patient_id
      AND o.code IN ('4548-4', '39156-5', '8480-6', '33914-3')
      AND o.value_numeric IS NOT NULL
-     AND CAST(o.observed_ts AS date) >= date_add('day', -730, c.index_date)
-     AND CAST(o.observed_ts AS date) < c.index_date
+     AND CAST(o.observed_ts AS date) >= date_add('day', -1095, c.index_date)
+     AND CAST(o.observed_ts AS date) <= c.index_date
   )
   WHERE rn = 1
 ),
