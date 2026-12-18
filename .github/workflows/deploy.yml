@@ -1,0 +1,51 @@
+name: Deploy API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the job request a GitHub OIDC token for AWS
+  contents: read
+
+concurrency: deploy-api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-2
+      BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sign in to AWS with OIDC (no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+      - name: Install CDK and infra dependencies
+        run: |
+          npm install -g aws-cdk
+          pip install -c requirements-dev.lock -e ".[infra]"
+      - name: Fetch the model that matches the committed metrics
+        run: |
+          BUCKET=$(aws cloudformation describe-stacks --stack-name AcrStorage \
+            --query "Stacks[0].Outputs[?OutputKey=='DataBucketName'].OutputValue" --output text)
+          HASH=$(python -c "import json; print(json.load(open('reports/metrics.json'))['data']['data_hash'])")
+          mkdir -p artifacts
+          aws s3 cp "s3://$BUCKET/models/$HASH/model.joblib" artifacts/model.joblib
+      - name: Deploy the API stack only
+        working-directory: infra
+        run: cdk deploy AcrApi --exclusively --require-approval never -c alarm_email="${{ secrets.ALARM_EMAIL }}"
+      - name: Smoke test the live API
+        run: |
+          API=$(aws cloudformation describe-stacks --stack-name AcrApi \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text)
+          curl -sf "$API/health"
+          curl -sf -X POST "$API/predict" -H "Content-Type: application/json" \
+            -d @tests/events/predict_body.json
