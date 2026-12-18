@@ -34,8 +34,8 @@ flowchart LR
 - [x] Stage 5: Validation and training
 - [x] Stage 6: Tests
 - [x] Stage 7: API and container
-- [ ] Stage 8: Deployment
-- [ ] Stage 9: CI/CD
+- [x] Stage 8: Deployment
+- [x] Stage 9: CI/CD
 - [ ] Stage 10: Documentation
 
 ## Repository layout
@@ -107,3 +107,5 @@ Live: https://xeokunvhyf.execute-api.us-east-2.amazonaws.com (opens the interact
 Throttled to 2 requests/second with a burst of 5 (excess requests get HTTP 429). Synthetic data only.
 Cold start (first request after idle): ~13 s, dominated by loading scikit-learn and pandas.
 Warm predictions: 2–20 ms. Memory used: 265 of 1,024 MB.
+
+![CI](https://github.com/ohendarko/synthea-acute-care-risk/actions/workflows/ci.yml/badge.svg)
