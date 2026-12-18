@@ -60,10 +60,10 @@ Raw data is not committed; rerun the script to reproduce it.
 | Table | Rows |
 | --- | --- |
 | patients | 57,482 |
-| encounters | 3371703 |
-| conditions | 2078695 |
-| medications | 2841405 |
-| observations | 43424382 |
+| encounters | 9372370 |
+| conditions | 5611597 |
+| medications | 5464206 |
+| observations | 113221550 |
 
 Preview cohort (`scripts/profile_data.py`): 4,047 adults with new type 2 diabetes and 365 days of
 follow-up; 302 (7.5%) had an emergency or inpatient visit within 365 days. Final definitions live in `sql/`.

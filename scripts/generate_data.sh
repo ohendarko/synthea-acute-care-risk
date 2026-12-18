@@ -17,6 +17,7 @@ java -Xmx4g -jar "$JAR" \
   -r "$REFERENCE_DATE" \
   --exporter.baseDirectory "$OUT_DIR" \
   --exporter.csv.export true \
+  --exporter.years_of_history 0 \
   --exporter.csv.included_files "patients.csv,encounters.csv,conditions.csv,observations.csv,medications.csv" \
   --exporter.fhir.export false \
   --exporter.hospital.fhir.export false \
