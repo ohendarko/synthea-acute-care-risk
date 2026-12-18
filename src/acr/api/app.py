@@ -7,18 +7,20 @@ Deliberately imports nothing from acr.train, so the container needs only the api
 import json
 import os
 from functools import lru_cache
+from importlib.resources import files
 from pathlib import Path
 from typing import Literal
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI
-from fastapi.responses import RedirectResponse
+from fastapi.responses import HTMLResponse
 from mangum import Mangum
 from pydantic import BaseModel, ConfigDict, Field
 
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", "artifacts/model.joblib"))
 METRICS_PATH = Path(os.environ.get("METRICS_PATH", "reports/metrics.json"))
+CALCULATOR_PAGE = files("acr.api").joinpath("static/index.html").read_text(encoding="utf-8")
 
 
 class PatientFeatures(BaseModel):
@@ -56,9 +58,9 @@ def load_bundle() -> dict:
 app = FastAPI(title="Acute-care risk after type 2 diabetes diagnosis", version="0.1.0")
 
 
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    return RedirectResponse(url="/docs")
+@app.get("/", include_in_schema=False, response_class=HTMLResponse)
+def calculator() -> str:
+    return CALCULATOR_PAGE
 
 
 @app.get("/health")

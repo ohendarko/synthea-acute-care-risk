@@ -79,3 +79,10 @@ def test_model_info_exposes_provenance(client):
     info = client.get("/model-info").json()
     assert info["data_hash"] == "abc"
     assert info["chosen_model"] == "logistic_regression"
+
+
+def test_home_page_serves_the_calculator(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert 'id="risk-form"' in response.text

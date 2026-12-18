@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute-care risk after a type 2 diabetes diagnosis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef2f4;
+    --sheet: #ffffff;
+    --ink: #16222c;
+    --muted: #56646f;
+    --rule: #c7d1d8;
+    --field: #9fadb7;
+    --accent: #0a5f69;
+    --accent-hover: #084b53;
+    --accent-tint: #d4ebe6;
+    --track: #e3e8eb;
+    --high: #8a2942;
+    --focus: #d99a00;
+    --error: #a3233c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+  .intro { max-width: 46rem; margin-bottom: 32px; }
+  h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px;
+  }
+  .lede { font-size: 1.125rem; color: var(--muted); margin: 0 0 16px; }
+  .notice {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--sheet);
+    border-left: 4px solid var(--high);
+    font-size: 0.9375rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  form { background: var(--sheet); border: 1px solid var(--rule); padding: 8px 28px 28px; }
+  fieldset { border: 0; border-bottom: 1px solid var(--rule); margin: 0; padding: 20px 0 24px; }
+  fieldset:last-of-type { border-bottom: 0; }
+  legend { font-size: 1.125rem; font-weight: 600; padding: 0; }
+  .hint { color: var(--muted); font-size: 0.9375rem; margin: 4px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  .wide { grid-column: 1 / -1; }
+  .field > label, .field > .label { display: block; font-weight: 500; margin-bottom: 6px; }
+  .field small { display: block; color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+  input[type="number"] {
+    width: 100%;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    padding: 10px 12px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--field);
+    border-radius: 3px;
+  }
+  input[type="number"]::placeholder { color: #8a979f; }
+  .field .choice { display: flex; gap: 24px; padding-top: 6px; }
+  .field .choice label, .field .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin: 0;
+  }
+  input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .field.invalid input[type="number"] { border-color: var(--error); border-width: 2px; }
+  .error-text { color: var(--error); font-size: 0.875rem; margin: 4px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 11px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .primary { background: var(--accent); color: #fff; }
+  .primary:hover { background: var(--accent-hover); }
+  .primary:disabled { opacity: 0.75; cursor: progress; }
+  .secondary { background: transparent; color: var(--accent); }
+  .secondary:hover { background: var(--accent-tint); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .status { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); }
+  .report {
+    position: sticky;
+    top: 24px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 6px solid var(--ink);
+    padding: 24px 28px 28px;
+  }
+  .report h2 { font-size: 1.125rem; font-weight: 600; margin: 0 0 16px; }
+  .empty { color: var(--muted); margin: 0; }
+  .value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .value-row .what { font-weight: 500; max-width: 11rem; }
+  .value {
+    font-size: 3.5rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .plain { margin: 16px 0 8px; font-size: 1.0625rem; }
+  .compare { margin: 0; color: var(--muted); }
+  .compare strong { color: var(--ink); }
+  .compare.higher strong { color: var(--high); }
+  .meter { margin: 44px 0 4px; }
+  .track { position: relative; height: 12px; background: var(--track); }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.45s ease;
+  }
+  .fill.higher { background: var(--high); }
+  .avg { position: absolute; top: -8px; bottom: -8px; border-left: 2px dashed var(--ink); }
+  .avg span {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    transform: translateX(-50%);
+    padding-bottom: 4px;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .facts {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .facts p { margin: 0 0 8px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; font-size: 0.9375rem; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .report { position: static; }
+  }
+  @media (max-width: 520px) {
+    .page { padding: 28px 16px 40px; }
+    form { padding: 4px 18px 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .value { font-size: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="intro">
+    <h1>Acute-care risk after a type 2 diabetes diagnosis</h1>
+    <p class="lede">Estimate the chance of an emergency visit or hospital admission in the
+      12 months after diagnosis, using what is known on the day of diagnosis.</p>
+    <p class="notice">Demonstration model trained on synthetic patients. Not for clinical use.</p>
+  </header>
+
+  <main class="layout">
+    <form id="risk-form">
+      <fieldset>
+        <legend>The patient</legend>
+        <div class="grid" style="margin-top: 16px">
+          <div class="field">
+            <label for="age_at_index">Age at diagnosis</label>
+            <input id="age_at_index" name="age_at_index" type="number" inputmode="numeric"
+                   min="18" max="120" step="1" required>
+            <small>Years, 18 to 120</small>
+          </div>
+          <div class="field" role="radiogroup" aria-labelledby="sex-label">
+            <span class="label" id="sex-label">Sex</span>
+            <div class="choice">
+              <label><input type="radio" name="gender" value="F" required> Female</label>
+              <label><input type="radio" name="gender" value="M"> Male</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Medical history</legend>
+        <p class="hint">Visit counts cover the 2 years before the day of diagnosis. Enter 0 if none.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="prior_ambulatory_2y">Clinic visits</label>
+            <input id="prior_ambulatory_2y" name="prior_ambulatory_2y" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="prior_emergency_2y">Emergency visits</label>
+            <input id="prior_emergency_2y" name="prior_emergency_2y" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="prior_inpatient_2y">Hospital admissions</label>
+            <input id="prior_inpatient_2y" name="prior_inpatient_2y" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="prior_urgentcare_2y">Urgent care visits</label>
+            <input id="prior_urgentcare_2y" name="prior_urgentcare_2y" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="active_conditions_at_index">Ongoing conditions</label>
+            <input id="active_conditions_at_index" name="active_conditions_at_index" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+            <small>Diagnoses still active at diagnosis</small>
+          </div>
+          <div class="field">
+            <label for="active_medications_at_index">Current medications</label>
+            <input id="active_medications_at_index" name="active_medications_at_index" type="number"
+                   inputmode="numeric" min="0" step="1" value="0" required>
+            <small>Distinct medications being taken</small>
+          </div>
+          <div class="field wide">
+            <label class="check">
+              <input type="checkbox" name="prior_prediabetes" value="1">
+              Prediabetes was diagnosed earlier
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Measurements</legend>
+        <p class="hint">Most recent value in the 3 years up to and including the day of diagnosis.
+          Leave blank if not measured.</p>
+        <div class="grid">
+          <div class="field">
+            <label for="hba1c_latest">HbA1c (%)</label>
+            <input id="hba1c_latest" name="hba1c_latest" type="number" inputmode="decimal"
+                   min="3" max="20" step="0.1" placeholder="Not measured">
+          </div>
+          <div class="field">
+            <label for="bmi_latest">BMI (kg/m²)</label>
+            <input id="bmi_latest" name="bmi_latest" type="number" inputmode="decimal"
+                   min="10" max="90" step="0.1" placeholder="Not measured">
+          </div>
+          <div class="field">
+            <label for="sbp_latest">Systolic blood pressure (mmHg)</label>
+            <input id="sbp_latest" name="sbp_latest" type="number" inputmode="numeric"
+                   min="60" max="260" step="1" placeholder="Not measured">
+          </div>
+          <div class="field">
+            <label for="egfr_latest">eGFR (mL/min/1.73 m²)</label>
+            <input id="egfr_latest" name="egfr_latest" type="number" inputmode="numeric"
+                   min="0" max="250" step="1" placeholder="Not measured">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="submit">Calculate risk</button>
+        <button type="button" class="secondary" id="example">Use an example patient</button>
+        <button type="reset" class="secondary">Clear</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <aside class="report" aria-labelledby="report-title">
+      <h2 id="report-title">Result</h2>
+      <div aria-live="polite">
+        <p class="empty" id="empty">Enter the patient's details, then select Calculate risk.</p>
+        <div id="filled" hidden>
+          <div class="value-row">
+            <span class="what">Risk of an emergency visit or admission within 12 months</span>
+            <span class="value" id="risk-value"></span>
+          </div>
+          <p class="plain" id="plain"></p>
+          <p class="compare" id="compare"></p>
+          <div class="meter" aria-hidden="true">
+            <div class="track">
+              <div class="fill" id="fill"></div>
+              <div class="avg" id="avg"><span id="avg-label"></span></div>
+            </div>
+            <div class="axis"><span>0%</span><span>25%</span><span>50% or more</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="facts" id="facts"><p>Loading model details.</p></div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <a href="/docs">API reference</a>
+    <a href="https://github.com/ohendarko/synthea-acute-care-risk">Source code and method</a>
+  </footer>
+</div>
+
+<script>
+  const form = document.getElementById("risk-form");
+  const submitButton = document.getElementById("submit");
+  const statusText = document.getElementById("status");
+  const SCALE_MAX = 0.5;
+  const CLOSE_TO_AVERAGE = 0.03;
+  const INTEGER_FIELDS = [
+    "age_at_index", "prior_ambulatory_2y", "prior_emergency_2y", "prior_inpatient_2y",
+    "prior_urgentcare_2y", "active_conditions_at_index", "active_medications_at_index",
+  ];
+  const DECIMAL_FIELDS = ["hba1c_latest", "bmi_latest", "sbp_latest", "egfr_latest"];
+  const EXAMPLE = {
+    age_at_index: 55, gender: "F", prior_ambulatory_2y: 4, prior_emergency_2y: 1,
+    prior_inpatient_2y: 0, prior_urgentcare_2y: 1, prior_prediabetes: 1,
+    active_conditions_at_index: 5, active_medications_at_index: 2,
+    hba1c_latest: 7.9, bmi_latest: 31.2, sbp_latest: 138, egfr_latest: 82,
+  };
+  let cohortAverage = 0.162;
+
+  function readForm() {
+    const data = new FormData(form);
+    const body = {
+      gender: data.get("gender"),
+      prior_prediabetes: data.get("prior_prediabetes") ? 1 : 0,
+    };
+    for (const name of INTEGER_FIELDS) body[name] = parseInt(data.get(name), 10);
+    for (const name of DECIMAL_FIELDS) {
+      const value = data.get(name);
+      body[name] = value === "" ? null : parseFloat(value);
+    }
+    return body;
+  }
+
+  function clearErrors() {
+    form.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+    form.querySelectorAll(".error-text").forEach((e) => e.remove());
+  }
+
+  function showFieldError(name, message) {
+    const input = form.querySelector(`[name="${name}"]`);
+    const field = input && input.closest(".field");
+    if (!field) return false;
+    field.classList.add("invalid");
+    const note = document.createElement("p");
+    note.className = "error-text";
+    note.textContent = message;
+    field.appendChild(note);
+    return true;
+  }
+
+  function showResult(risk) {
+    const percent = risk * 100;
+    const average = (cohortAverage * 100).toFixed(1) + "%";
+    const difference = risk - cohortAverage;
+    const higher = difference >= CLOSE_TO_AVERAGE;
+    let verdict = "Close to";
+    if (higher) verdict = "Higher than";
+    else if (difference <= -CLOSE_TO_AVERAGE) verdict = "Lower than";
+
+    document.getElementById("risk-value").textContent = percent.toFixed(1) + "%";
+    document.getElementById("plain").textContent =
+      `About ${Math.max(1, Math.round(percent))} in 100 patients with a similar profile ` +
+      "had an emergency visit or hospital admission within 12 months.";
+    const compare = document.getElementById("compare");
+    compare.className = "compare" + (higher ? " higher" : "");
+    compare.innerHTML =
+      `<strong>${verdict}</strong> the average for newly diagnosed patients (${average}).`;
+
+    document.getElementById("empty").hidden = true;
+    document.getElementById("filled").hidden = false;
+    document.getElementById("avg").style.left = (cohortAverage / SCALE_MAX) * 100 + "%";
+    document.getElementById("avg-label").textContent = "Average " + average;
+    const fill = document.getElementById("fill");
+    fill.className = "fill" + (higher ? " higher" : "");
+    requestAnimationFrame(() => {
+      fill.style.width = Math.min(risk / SCALE_MAX, 1) * 100 + "%";
+    });
+  }
+
+  function resetResult() {
+    document.getElementById("filled").hidden = true;
+    document.getElementById("empty").hidden = false;
+    document.getElementById("fill").style.width = "0";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErrors();
+    statusText.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "Calculating…";
+    const slow = setTimeout(() => {
+      statusText.textContent =
+        "Starting the model. The first request after a quiet period can take up to 15 seconds.";
+    }, 2500);
+    try {
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(readForm()),
+      });
+      if (response.status === 422) {
+        const { detail } = await response.json();
+        let shown = 0;
+        for (const error of detail || []) {
+          const name = error.loc && error.loc[error.loc.length - 1];
+          if (showFieldError(name, error.msg)) shown += 1;
+        }
+        statusText.textContent = shown
+          ? "Check the highlighted fields."
+          : "The values were rejected. Check them and calculate again.";
+      } else if (response.status === 429) {
+        statusText.textContent = "Too many requests right now. Wait a moment, then calculate again.";
+      } else if (!response.ok) {
+        statusText.textContent =
+          `The model service returned an error (${response.status}). Calculate again in a moment.`;
+      } else {
+        const { risk } = await response.json();
+        statusText.textContent = "";
+        showResult(risk);
+      }
+    } catch {
+      statusText.textContent = "Could not reach the model service. Check your connection and calculate again.";
+    } finally {
+      clearTimeout(slow);
+      submitButton.disabled = false;
+      submitButton.textContent = "Calculate risk";
+    }
+  });
+
+  document.getElementById("example").addEventListener("click", () => {
+    clearErrors();
+    for (const [name, value] of Object.entries(EXAMPLE)) {
+      if (name === "gender") form.querySelector(`input[name="gender"][value="${value}"]`).checked = true;
+      else if (name === "prior_prediabetes") form.elements[name].checked = value === 1;
+      else form.elements[name].value = value;
+    }
+  });
+
+  form.addEventListener("reset", () => {
+    clearErrors();
+    statusText.textContent = "";
+    resetResult();
+  });
+
+  fetch("/model-info")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((info) => {
+      if (!info) return;
+      const h = info.holdout;
+      cohortAverage = h.auprc_baseline ?? cohortAverage;
+      const [low, high] = h.auroc_ci95;
+      document.getElementById("facts").innerHTML =
+        `<p>Model: ${info.chosen_model.replaceAll("_", " ")}, version ${info.model_version}. ` +
+        `On held-out patients it ranked a patient who had a visit above one who did not ` +
+        `${Math.round(h.auroc * 100)}% of the time (AUROC ${h.auroc.toFixed(3)}, ` +
+        `95% CI ${low.toFixed(3)} to ${high.toFixed(3)}).</p>` +
+        `<p>Data snapshot ${info.data_hash}. Synthetic data only.</p>`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

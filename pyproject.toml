@@ -32,3 +32,6 @@ testpaths = ["tests"]
 addopts = "-ra -m 'not integration'"
 markers = ["integration: calls real AWS services; run with -m integration"]
 filterwarnings = ["ignore:Using typeguard < 3:UserWarning"]
+
+[tool.setuptools.package-data]
+"acr.api" = ["static/*.html"]
