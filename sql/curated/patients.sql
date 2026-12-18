@@ -1,6 +1,6 @@
 CREATE TABLE curated_patients
 WITH (format = 'PARQUET', write_compression = 'SNAPPY',
-      external_location = 's3://${DATA_BUCKET}/curated/patients/')
+      external_location = 's3://${DATA_BUCKET}/${PREFIX}curated/patients/')
 AS
 SELECT
   id AS patient_id,

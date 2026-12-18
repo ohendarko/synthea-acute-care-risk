@@ -4,5 +4,5 @@ CREATE EXTERNAL TABLE IF NOT EXISTS raw_conditions (
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"', 'escapeChar' = '\\')
-LOCATION 's3://${DATA_BUCKET}/raw/conditions/'
+LOCATION 's3://${DATA_BUCKET}/${PREFIX}raw/conditions/'
 TBLPROPERTIES ('skip.header.line.count' = '1');

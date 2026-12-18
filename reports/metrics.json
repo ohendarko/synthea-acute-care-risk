@@ -47,6 +47,7 @@
     ],
     "auprc": 0.3385,
     "auprc_baseline": 0.1615,
-    "brier": 0.1255
+    "brier": 0.1255,
+    "mean_predicted": 0.1659
   }
 }

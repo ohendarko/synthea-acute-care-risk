@@ -6,5 +6,5 @@ CREATE EXTERNAL TABLE IF NOT EXISTS raw_encounters (
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"', 'escapeChar' = '\\')
-LOCATION 's3://${DATA_BUCKET}/raw/encounters/'
+LOCATION 's3://${DATA_BUCKET}/${PREFIX}raw/encounters/'
 TBLPROPERTIES ('skip.header.line.count' = '1');

@@ -1,7 +1,7 @@
 """Run SQL on Athena through the project's workgroup.
 
-SQL files may contain ${DATA_BUCKET}; it is filled from the AcrStorage stack outputs,
-so no bucket name is ever hardcoded.
+SQL files may contain ${DATA_BUCKET} and ${PREFIX}. DATA_BUCKET comes from the AcrStorage
+stack outputs; PREFIX is empty in production and "test/" for integration tests.
 """
 
 import time
@@ -29,9 +29,12 @@ def stack_output(key: str, stack: str = STACK) -> str:
     return next(o["OutputValue"] for o in stacks[0]["Outputs"] if o["OutputKey"] == key)
 
 
-def render(sql: str) -> str:
+def render(sql: str, prefix: str = "") -> str:
     """Fill placeholders and strip the trailing semicolon Athena does not want."""
-    filled = Template(sql).safe_substitute(DATA_BUCKET=stack_output("DataBucketName"))
+    filled = Template(sql).safe_substitute(
+        DATA_BUCKET=stack_output("DataBucketName"),
+        PREFIX=prefix,
+    )
     return filled.strip().rstrip(";")
 
 

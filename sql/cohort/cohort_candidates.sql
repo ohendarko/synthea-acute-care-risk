@@ -2,7 +2,7 @@
 -- Data end 2026-12-01 = the Synthea reference date in scripts/generate_data.sh.
 CREATE TABLE cohort_candidates
 WITH (format = 'PARQUET', write_compression = 'SNAPPY',
-      external_location = 's3://${DATA_BUCKET}/derived/cohort_candidates/')
+      external_location = 's3://${DATA_BUCKET}/${PREFIX}derived/cohort_candidates/')
 AS
 WITH t2d AS (
   SELECT patient_id, MIN(onset_date) AS index_date

@@ -9,45 +9,14 @@ Usage:
 """
 
 import sys
-from pathlib import Path
 
-import boto3
-
-from acr.athena import render, run_query, stack_output
-
-LAYERS = {
-    "curated": {
-        "sql_dir": "sql/curated",
-        "prefix": "curated",
-        "table": "curated_{name}",
-        "order": ["patients", "encounters", "conditions", "medications", "observations"],
-    },
-    "derived": {
-        "sql_dir": "sql/cohort",
-        "prefix": "derived",
-        "table": "{name}",
-        "order": ["cohort_candidates", "cohort", "outcome", "features", "model_input"],
-    },
-}
-
-
-def build(layer: str, name: str) -> None:
-    cfg = LAYERS[layer]
-    table = cfg["table"].format(name=name)
-    run_query(f"DROP TABLE IF EXISTS {table}")
-    bucket = boto3.resource("s3").Bucket(stack_output("DataBucketName"))
-    bucket.objects.filter(Prefix=f"{cfg['prefix']}/{name}/").delete()
-    sql = render(Path(cfg["sql_dir"], f"{name}.sql").read_text(encoding="utf-8"))
-    result = run_query(sql)
-    print(f"OK  {table}  ({result.bytes_scanned / 1024**2:,.1f} MB scanned)")
+from acr.build import LAYERS, build_layer
 
 
 def main(args: list[str]) -> None:
     if not args or args[0] not in LAYERS:
         sys.exit(__doc__)
-    layer, names = args[0], args[1:] or LAYERS[args[0]]["order"]
-    for name in names:
-        build(layer, name)
+    build_layer(args[0], names=args[1:] or None)
 
 
 if __name__ == "__main__":

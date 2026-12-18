@@ -2,7 +2,7 @@
 -- audit_* columns are for the leakage check and are never used as model inputs.
 CREATE TABLE features
 WITH (format = 'PARQUET', write_compression = 'SNAPPY',
-      external_location = 's3://${DATA_BUCKET}/derived/features/')
+      external_location = 's3://${DATA_BUCKET}/${PREFIX}derived/features/')
 AS
 WITH enc AS (
   SELECT

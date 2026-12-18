@@ -2,7 +2,7 @@
 -- The index day itself is excluded: the diagnosing visit is not an outcome.
 CREATE TABLE outcome
 WITH (format = 'PARQUET', write_compression = 'SNAPPY',
-      external_location = 's3://${DATA_BUCKET}/derived/outcome/')
+      external_location = 's3://${DATA_BUCKET}/${PREFIX}derived/outcome/')
 AS
 SELECT
   c.patient_id,

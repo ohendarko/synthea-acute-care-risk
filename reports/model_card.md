@@ -16,6 +16,7 @@
 | AUROC | 0.680 (95% CI 0.629 to 0.730) |
 | AUPRC | 0.339 (baseline 0.162) |
 | Brier score | 0.126 |
+| Mean predicted vs observed | 0.166 vs 0.162 |
 
 Calibration: see `reports/calibration.png`.
 

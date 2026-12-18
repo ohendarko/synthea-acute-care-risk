@@ -28,11 +28,11 @@ flowchart LR
 
 - [x] Stage 0: Account guardrails
 - [x] Stage 1: Repo skeleton, linting, tests, pre-commit
-- [ ] Stage 2: Synthetic data
-- [ ] Stage 3: Storage and catalog (CDK)
-- [ ] Stage 4: SQL layer
-- [ ] Stage 5: Validation and training
-- [ ] Stage 6: Tests
+- [x] Stage 2: Synthetic data
+- [x] Stage 3: Storage and catalog (CDK)
+- [x] Stage 4: SQL layer
+- [x] Stage 5: Validation and training
+- [x] Stage 6: Tests
 - [ ] Stage 7: API and container
 - [ ] Stage 8: Deployment
 - [ ] Stage 9: CI/CD
@@ -85,3 +85,10 @@ See [`docs/adr/`](docs/adr/).
 ## Results, cost and limitations
 
 Added as stages complete.
+
+## Testing
+
+```bash
+pytest                      # unit tests, no AWS (about 17 tests)
+pytest -m integration       # real Athena: warehouse checks + cohort SQL on hand-built patients
+```

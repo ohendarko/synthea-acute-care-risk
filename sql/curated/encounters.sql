@@ -1,6 +1,6 @@
 CREATE TABLE curated_encounters
 WITH (format = 'PARQUET', write_compression = 'SNAPPY',
-      external_location = 's3://${DATA_BUCKET}/curated/encounters/')
+      external_location = 's3://${DATA_BUCKET}/${PREFIX}curated/encounters/')
 AS
 SELECT
   id AS encounter_id,

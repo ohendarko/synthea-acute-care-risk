@@ -150,6 +150,7 @@ def write_model_card(m: dict) -> None:
         f"| AUROC | {h['auroc']:.3f} (95% CI {lo:.3f} to {hi:.3f}) |",
         f"| AUPRC | {h['auprc']:.3f} (baseline {h['auprc_baseline']:.3f}) |",
         f"| Brier score | {h['brier']:.3f} |",
+        f"| Mean predicted vs observed | {h['mean_predicted']:.3f} vs {h['auprc_baseline']:.3f} |",
         "",
         "Calibration: see `reports/calibration.png`.",
         "",
@@ -191,6 +192,7 @@ def main() -> None:
             "auprc": round(float(average_precision_score(y_true, p)), 4),
             "auprc_baseline": round(float(y_true.mean()), 4),
             "brier": round(float(brier_score_loss(y_true, p)), 4),
+            "mean_predicted": round(float(p.mean()), 4),
         },
     }
 
