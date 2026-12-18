@@ -103,5 +103,7 @@ pytest -m integration       # real Athena: warehouse checks + cohort SQL on hand
 
 Run locally: `uvicorn acr.api.app:app --port 8000`, then open http://localhost:8000/docs.
 Container: `docker build --platform linux/amd64 -t acr-api:local .` (see `tests/events/` for Lambda test events).
-Live (throttled to 2 req/s, synthetic data only): <your ApiUrl>, opens the interactive docs.
-Cold start: <Init Duration> ms; warm predictions: <Duration> ms; memory used: <Max Memory Used> of 1024 MB.
+Live: https://xeokunvhyf.execute-api.us-east-2.amazonaws.com (opens the interactive docs).
+Throttled to 2 requests/second with a burst of 5 (excess requests get HTTP 429). Synthetic data only.
+Cold start (first request after idle): ~13 s, dominated by loading scikit-learn and pandas.
+Warm predictions: 2–20 ms. Memory used: 265 of 1,024 MB.
